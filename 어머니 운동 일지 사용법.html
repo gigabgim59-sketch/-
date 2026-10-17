@@ -1,0 +1,282 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>어머니 운동 일지 사용법</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=IBM+Plex+Mono:wght@600&display=swap">
+<style>
+/* Single light look on purpose (matches the app's default). Layout: one big column of picture cards, one action per card. */
+:root{
+  color-scheme: light;
+  --bg:#f2f3f5; --paper:#ffffff; --sunk:#e9ebef; --ink:#15181d; --muted:#4f5763; --line:#dde0e5;
+  --accent:#2357d6; --accent-soft:#e4ebfb; --red:#c2452d; --red-soft:#fbe7e3; --ok:#2e7d50; --ok-soft:#e2f2e8;
+  --leg:#7b5cc0; --chest:#d0483a; --back:#2357d6;
+  --f:"IBM Plex Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --fn:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);font-size:20px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:620px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:22px}
+h1{font-size:2rem;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:1.45rem;line-height:1.3;margin:0;display:flex;align-items:center;gap:10px;text-wrap:balance}
+h2 .tag{font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:3px 12px;white-space:nowrap}
+p{margin:0}
+.lead{font-size:1.15rem;color:var(--muted)}
+section{display:flex;flex-direction:column;gap:14px;scroll-margin-top:12px}
+.card{background:var(--paper);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.num{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:1.5rem;display:flex;align-items:center;justify-content:center;font-family:var(--fn)}
+.step .body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.say{font-size:1.25rem;font-weight:700;line-height:1.4}
+.small{font-size:1rem;color:var(--muted)}
+.arrow{text-align:center;font-size:1.6rem;color:var(--muted);line-height:1}
+/* replicas of the app's own controls */
+.btn-add{height:64px;border:3px dashed #c9ced6;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--accent);font-size:1.2rem;background:var(--paper)}
+.btn-log{height:64px;border-radius:16px;background:var(--accent);color:#fff;font-weight:700;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+.pick{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:12px 4px;font-size:1.1rem}
+.pick i{width:12px;height:12px;border-radius:50%;flex:none}
+.pick span:last-child{margin-left:auto;font-size:.9rem;color:var(--muted)}
+.pick.hl{background:var(--accent-soft);border-radius:10px;outline:3px solid var(--accent)}
+.stepper{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;gap:8px}
+.stepper div{height:60px;border-radius:12px;background:var(--sunk);display:flex;align-items:center;justify-content:center;font-size:1.6rem}
+.stepper .val{font-family:var(--fn);font-size:1.8rem;font-weight:600}
+.lab{font-size:.95rem;color:var(--muted);font-weight:600;margin-bottom:-6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--sunk);border-radius:10px;padding:8px 12px;font-family:var(--fn);font-size:1.05rem;display:inline-flex;gap:6px;align-items:baseline}
+.chip i{font-style:normal;font-size:.8rem;color:var(--muted)}
+.chip.red{background:var(--red);color:#fff}
+.chip.red i{color:#fff}
+.chip.new{outline:3px solid var(--ok)}
+.appcard{border:3px solid var(--accent);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;background:var(--paper)}
+.appcard .hd{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem}
+.appcard .hd i{width:12px;height:12px;border-radius:50%;background:var(--leg)}
+.appcard .hd span{margin-left:auto;font-weight:500;font-size:.95rem;color:var(--muted);font-family:var(--fn)}
+.status{font-size:1rem;color:var(--ok);font-weight:600;display:flex;gap:8px;align-items:center}
+.status::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.tapped{position:relative}
+.tapped::after{content:"👆";position:absolute;right:14px;bottom:-14px;font-size:2rem}
+.tabbar{display:grid;grid-template-columns:repeat(3,1fr);background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tabbar div{padding:12px 4px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:700;font-size:1rem;color:var(--muted)}
+.tabbar div.on{color:var(--accent);background:var(--accent-soft)}
+.tabbar svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tabgrid div{background:var(--paper);border-radius:14px;padding:14px 8px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.tabgrid b{font-size:1.15rem;color:var(--accent)}
+.tabgrid span{font-size:.95rem;color:var(--muted);line-height:1.35}
+.tabgrid svg{width:36px;height:36px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.memo{background:var(--sunk);border-radius:14px;padding:14px 16px;font-family:var(--fn);font-size:1.1rem;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}
+.read{display:grid;grid-template-columns:auto auto auto;gap:6px 10px;align-items:center;justify-content:start;font-size:1.05rem}
+.read .k{background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:8px;padding:4px 10px;font-family:var(--fn);text-align:center}
+.read .v{color:var(--muted);font-size:.95rem}
+.fix{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.fixcard{background:var(--paper);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px;border-left:8px solid var(--line)}
+.fixcard.warn{border-left-color:var(--red)}
+.fixcard.fine{border-left-color:var(--ok)}
+.fixcard .scr{font-weight:700;font-size:1.1rem}
+.fixcard .do{font-size:1.05rem}
+.fixcard .do b{color:var(--accent)}
+.bigtip{background:var(--ok-soft);border-radius:16px;padding:16px 18px;font-size:1.15rem;font-weight:600;color:#1f5b3a}
+.redtip{background:var(--red-soft);border-radius:16px;padding:16px 18px;font-size:1.05rem;color:#7d2a1a}
+.nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nav a{background:var(--paper);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:10px;min-height:64px}
+.nav a span{font-family:var(--fn);color:var(--accent);font-size:1.2rem}
+.nav a:focus-visible{outline:3px solid var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;font-family:var(--fn);font-size:1rem;text-align:center}
+.cal div{padding:8px 0;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:3px}
+.cal .h{font-family:var(--f);font-size:.8rem;color:var(--muted)}
+.cal .on{background:var(--sunk);font-weight:600}
+.cal .sel{outline:3px solid var(--accent)}
+.cal .d{display:flex;gap:2px}
+.cal .d i{width:6px;height:6px;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:1rem}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.datebtn{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;font-size:1.05rem;align-self:flex-start}
+footer{font-size:.95rem;color:var(--muted);text-align:center}
+</style>
+
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>운동 기록,<br>이렇게 하세요</h1>
+    <p class="lead">세트 하나 끝날 때마다 파란 버튼 한 번. 이것만 기억하시면 돼요.</p>
+  </header>
+
+  <!-- 1. 한눈에 -->
+  <section id="quick">
+    <div class="card">
+      <div class="step"><div class="num">1</div><div class="body">
+        <p class="say">운동 추가를 눌러요</p>
+        <div class="btn-add">+ 운동 추가</div>
+      </div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="num">2</div><div class="body">
+        <p class="say">할 운동을 골라요</p>
+        <div class="pick hl"><i style="background:var(--leg)"></i><span>아웃타이</span><span>하체</span></div>
+      </div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="num">3</div><div class="body">
+        <p class="say">한 세트 끝나면 눌러요</p>
+        <div class="btn-log tapped">1세트 완료</div>
+        <p class="small">5세트 하면 5번 누르면 끝이에요.</p>
+      </div></div>
+    </div>
+    <div class="bigtip">저장 버튼은 따로 없어요. 누르는 순간 저장돼요.</div>
+  </section>
+
+  <nav class="nav" aria-label="바로 가기">
+    <a href="#first"><span>①</span>처음 한 번만</a>
+    <a href="#record"><span>②</span>자세히 기록하기</a>
+    <a href="#undo"><span>③</span>잘못 눌렀을 때</a>
+    <a href="#memo"><span>④</span>한 번에 적기</a>
+    <a href="#history"><span>⑤</span>지난 기록 보기</a>
+    <a href="#help"><span>⑥</span>문제가 생기면</a>
+  </nav>
+
+  <!-- 처음 한 번만 -->
+  <section id="first">
+    <h2>처음 한 번만 <span class="tag">①</span></h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div class="body">
+        <p class="say">카톡으로 받은 링크를 눌러요</p>
+      </div></div>
+      <div class="step"><div class="num">2</div><div class="body">
+        <p class="say">이 계정으로 로그인해요</p>
+        <div class="chip" style="font-size:1.15rem;align-self:flex-start">ekfrkf1202@gmail.com</div>
+        <p class="small">다른 계정이면 열리지 않아요.</p>
+      </div></div>
+      <div class="step"><div class="num">3</div><div class="body">
+        <p class="say">바탕화면에 아이콘을 만들어요</p>
+        <p class="small">인터넷 화면 아래 <b>≡</b> 또는 <b>⋮</b> 메뉴 → <b>현재 페이지 추가</b> → <b>홈 화면</b></p>
+      </div></div>
+    </div>
+    <div class="bigtip">다음부터는 바탕화면 아이콘만 누르면 바로 열려요.</div>
+  </section>
+
+  <!-- 자세히 기록하기 -->
+  <section id="record">
+    <h2>자세히 기록하기 <span class="tag">②</span></h2>
+    <p class="lead">운동을 고르면 이런 칸이 생겨요.</p>
+    <div class="appcard" aria-label="운동 기록 칸 그림">
+      <div class="hd"><i></i>아웃타이<span>2세트 · 45kg</span></div>
+      <div class="chips"><span class="chip"><i>1</i>45×15</span><span class="chip new"><i>2</i>45×15</span></div>
+      <div class="lab">무게 (kg)</div>
+      <div class="stepper"><div>−</div><div class="val">45</div><div>+</div></div>
+      <div class="lab">횟수</div>
+      <div class="stepper"><div>−</div><div class="val">15</div><div>+</div></div>
+      <div class="btn-log">3세트 완료</div>
+    </div>
+    <div class="card">
+      <div class="step"><div class="num">가</div><div class="body">
+        <p class="say">지난번 무게가 미리 들어 있어요</p>
+        <p class="small">같으면 그대로, 다르면 <b>− +</b> 로 맞춰요.</p>
+      </div></div>
+      <div class="step"><div class="num">나</div><div class="body">
+        <p class="say">파란 버튼을 누르면 위에 칸이 하나 생겨요</p>
+        <div class="chips"><span class="chip new"><i>2</i>45×15</span></div>
+        <p class="small">45kg으로 15번 했다는 뜻이에요.</p>
+      </div></div>
+      <div class="step"><div class="num">다</div><div class="body">
+        <p class="say">이 글씨가 보이면 저장 완료</p>
+        <p class="status">서버에 저장됨</p>
+      </div></div>
+      <div class="step"><div class="num">라</div><div class="body">
+        <p class="say">다음 운동은 다시 + 운동 추가</p>
+      </div></div>
+    </div>
+    <div class="card" style="gap:8px">
+      <p class="say">매달리기는 '초'를 적어요</p>
+      <div class="chips"><span class="chip"><i>1</i>60초</span><span class="chip"><i>2</i>50초</span></div>
+    </div>
+  </section>
+
+  <!-- 잘못 눌렀을 때 -->
+  <section id="undo">
+    <h2>잘못 눌렀을 때 <span class="tag">③</span></h2>
+    <div class="card">
+      <div class="step"><div class="num">1</div><div class="body">
+        <p class="say">지울 칸을 한 번 눌러요</p>
+        <div class="chips"><span class="chip"><i>1</i>45×15</span><span class="chip"><i>2</i>45×15</span><span class="chip" style="outline:3px solid var(--accent)"><i>3</i>45×15</span></div>
+      </div></div>
+      <div class="arrow">▼</div>
+      <div class="step"><div class="num">2</div><div class="body">
+        <p class="say">빨갛게 바뀌면 한 번 더</p>
+        <div class="chips"><span class="chip"><i>1</i>45×15</span><span class="chip"><i>2</i>45×15</span><span class="chip red"><i>3</i>삭제</span></div>
+        <p class="small">그 칸만 지워져요.</p>
+      </div></div>
+    </div>
+    <div class="redtip">맨 아래 빨간 글씨 <b>이 날 기록 삭제</b>는 그날 기록을 전부 지워요. 누르지 않게 조심하세요.</div>
+  </section>
+
+  <!-- 한 번에 적기 -->
+  <section id="memo">
+    <h2>한 번에 적기 <span class="tag">④</span></h2>
+    <p class="lead">운동 끝나고 몰아서 적어도 돼요. 달력에 쓰시던 그대로예요.</p>
+    <div class="card">
+      <p class="say">오늘 화면 아래 <span style="color:var(--accent)">메모로 한 번에 입력</span></p>
+      <div class="memo">고블릿 8 15*5
+데드 6 15*5
+아웃 45 15*2 52.5 15*2
+매달리기 60 50</div>
+      <div class="read">
+        <span class="k">데드</span><span class="k">6</span><span class="k">15*5</span>
+        <span class="v">운동</span><span class="v">무게</span><span class="v">15번 × 5세트</span>
+      </div>
+      <p class="small">다 쓰면 <b>이 날 기록에 넣기</b>를 눌러요.</p>
+    </div>
+  </section>
+
+  <!-- 지난 기록 보기 -->
+  <section id="history">
+    <h2>지난 기록 보기 <span class="tag">⑤</span></h2>
+    <p class="lead">화면 맨 아래 버튼 세 개</p>
+    <div class="tabgrid">
+      <div><svg viewBox="0 0 24 24"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg><b>오늘</b><span>오늘 운동 기록</span></div>
+      <div><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><b>일지</b><span>달력으로 지난 기록</span></div>
+      <div><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><b>분석</b><span>얼마나 늘었는지</span></div>
+    </div>
+    <div class="card">
+      <p class="say">일지: 날짜를 누르면 그날 운동이 나와요</p>
+      <div class="cal" aria-label="달력 그림">
+        <div class="h">일</div><div class="h">월</div><div class="h">화</div><div class="h">수</div><div class="h">목</div><div class="h">금</div><div class="h">토</div>
+        <div>11</div>
+        <div class="on">12<span class="d"><i style="background:var(--leg)"></i><i style="background:var(--back)"></i></span></div>
+        <div class="on">13<span class="d"><i style="background:var(--back)"></i></span></div>
+        <div class="on">14<span class="d"><i style="background:var(--chest)"></i></span></div>
+        <div class="on">15<span class="d"><i style="background:var(--back)"></i></span></div>
+        <div>16</div>
+        <div class="on sel">17<span class="d"><i style="background:var(--leg)"></i></span></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--leg)"></i>하체</span><span><i style="background:var(--chest)"></i>가슴</span><span><i style="background:var(--back)"></i>등</span></div>
+    </div>
+    <div class="card" style="gap:10px">
+      <p class="say">어제 기록을 깜빡했다면</p>
+      <span class="datebtn">날짜 바꾸기</span>
+      <p class="small">오늘 화면 오른쪽 위. 날짜를 고른 뒤 평소처럼 기록해요.</p>
+    </div>
+  </section>
+
+  <!-- 문제가 생기면 -->
+  <section id="help">
+    <h2>문제가 생기면 <span class="tag">⑥</span></h2>
+    <div class="fix">
+      <div class="fixcard fine">
+        <p class="scr">"폰에 임시 보관 중이에요"</p>
+        <p class="do">괜찮아요. 인터넷이 되면 <b>저절로 올라가요.</b> 계속 누르세요.</p>
+      </div>
+      <div class="fixcard warn">
+        <p class="scr">"기록을 추가할 수 없어요"</p>
+        <p class="do">위쪽 <b>↻ 새로고침</b>을 눌러요. 그래도 같으면 연락 주세요.</p>
+      </div>
+      <div class="fixcard">
+        <p class="scr">로그인 화면이 나와요</p>
+        <p class="do"><b>ekfrkf1202@gmail.com</b>으로 다시 로그인. 기록은 그대로 있어요.</p>
+      </div>
+      <div class="fixcard">
+        <p class="scr">화면이 너무 어둡거나 밝아요</p>
+        <p class="do">오른쪽 위 <b>달·해 모양</b> 버튼을 눌러요.</p>
+      </div>
+    </div>
+    <div class="bigtip" style="background:var(--accent-soft);color:var(--ink)">그래도 모르겠으면 화면을 캡처해서 카톡으로 보내 주세요.<br><span class="small">캡처: 전원 버튼 + 소리 줄이기 버튼을 같이 누르기</span></div>
+  </section>
+
+  <footer>어머니 운동 일지 · 2024년 10월부터 165일 기록이 들어 있어요</footer>
+</div>
+
+</body></html>
